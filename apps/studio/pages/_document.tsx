@@ -28,6 +28,7 @@ class MyDocument extends Document {
         <body>
           <Main />
           <NextScript />
+          <div id="faraday-studio-anchor"></div>
         </body>
       </Html>
     )

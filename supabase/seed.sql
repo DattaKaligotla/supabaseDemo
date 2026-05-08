@@ -23,3 +23,27 @@ values
     500,
     'A realtime error message'
   );
+
+-- Seed demo tables for Faraday SeedTestRowPanel
+insert into public.users (name, email, role)
+values
+  ('Alice Johnson', 'alice@example.com', 'admin'),
+  ('Bob Smith', 'bob@example.com', 'user'),
+  ('Charlie Brown', 'charlie@example.com', 'user');
+
+insert into public.organizations (name, description, owner_id)
+values
+  ('Acme Corp', 'Leading technology company', 1),
+  ('TechStart', 'Innovative startup', 2);
+
+insert into public.products (name, description, price, stock)
+values
+  ('Widget Pro', 'Premium widget for professionals', 99.99, 50),
+  ('Gadget Plus', 'Enhanced gadget with extra features', 149.99, 30),
+  ('Tool Kit', 'Complete toolkit for developers', 49.99, 100);
+
+insert into public.orders (user_id, product_id, quantity, total_amount)
+values
+  (1, 1, 2, 199.98),
+  (2, 2, 1, 149.99),
+  (3, 3, 3, 149.97);
