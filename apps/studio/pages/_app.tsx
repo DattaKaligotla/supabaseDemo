@@ -48,6 +48,7 @@ import { FeaturePreviewModal } from '@/components/interfaces/App/FeaturePreview/
 import { MonacoThemeProvider } from '@/components/interfaces/App/MonacoThemeProvider'
 import { RouteValidationWrapper } from '@/components/interfaces/App/RouteValidationWrapper'
 import { UpdateBillingAddressModal } from '@/components/interfaces/App/UpdateBillingAddressModal'
+import { SeedTestRowPanel } from '@/components/interfaces/Faraday'
 import { MainScrollContainerProvider } from '@/components/layouts/MainScrollContainerContext'
 import { BannerStackProvider } from '@/components/ui/BannerStack/BannerStackProvider'
 import { GlobalErrorBoundaryState } from '@/components/ui/ErrorBoundary/GlobalErrorBoundaryState'
@@ -204,6 +205,7 @@ function CustomApp({ Component, pageProps }: AppPropsWithLayout) {
                                       <StudioCommandMenu />
                                       <FeaturePreviewModal />
                                       <UpdateBillingAddressModal />
+                                      <SeedTestRowPanel />
                                     </FeaturePreviewContextProvider>
                                   </BannerStackProvider>
                                   <Toaster />
