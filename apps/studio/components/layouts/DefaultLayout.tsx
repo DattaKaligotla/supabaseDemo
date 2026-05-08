@@ -12,6 +12,7 @@ import { LayoutSidebar } from './ProjectLayout/LayoutSidebar'
 import { LayoutSidebarProvider } from './ProjectLayout/LayoutSidebar/LayoutSidebarProvider'
 import { ProjectContextProvider } from './ProjectLayout/ProjectContext'
 import { AppBannerWrapper } from '@/components/interfaces/App/AppBannerWrapper'
+import { SeedTestRowPanel } from '@/components/interfaces/Database/SeedTestRow/SeedTestRowPanel'
 import { Sidebar } from '@/components/interfaces/Sidebar'
 import { useLocalStorageQuery } from '@/hooks/misc/useLocalStorage'
 import { useCheckLatestDeploy } from '@/hooks/use-check-latest-deploy'
@@ -123,6 +124,7 @@ export const DefaultLayout = ({
 
             <BannerStack />
             <StudioMobileSheetNav />
+            {ref && <SeedTestRowPanel projectRef={ref} />}
           </MobileSheetProvider>
         </ProjectContextProvider>
       </LayoutSidebarProvider>
