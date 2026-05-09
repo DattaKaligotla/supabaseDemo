@@ -14,24 +14,24 @@ const TABLE_SCHEMAS: Record<
   { columns: string[]; types: Record<string, string> }
 > = {
   users: {
-    columns: ['name', 'email', 'role'],
-    types: { name: 'text', email: 'text', role: 'text' },
+    columns: ['email', 'name', 'role'],
+    types: { email: 'text', name: 'text', role: 'text' },
   },
   organizations: {
-    columns: ['name', 'description', 'owner_id'],
-    types: { name: 'text', description: 'text', owner_id: 'integer' },
+    columns: ['name', 'plan', 'domain'],
+    types: { name: 'text', plan: 'text', domain: 'text' },
   },
   products: {
-    columns: ['name', 'description', 'price', 'stock'],
-    types: { name: 'text', description: 'text', price: 'numeric', stock: 'integer' },
+    columns: ['name', 'price', 'sku'],
+    types: { name: 'text', price: 'numeric', sku: 'text' },
   },
   orders: {
-    columns: ['user_id', 'product_id', 'quantity', 'total_amount'],
+    columns: ['user_id', 'product_id', 'amount', 'status'],
     types: {
       user_id: 'integer',
       product_id: 'integer',
-      quantity: 'integer',
-      total_amount: 'numeric',
+      amount: 'numeric',
+      status: 'text',
     },
   },
 }

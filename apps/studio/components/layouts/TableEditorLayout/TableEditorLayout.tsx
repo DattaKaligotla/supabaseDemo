@@ -5,6 +5,7 @@ import { PropsWithChildren, useEffect } from 'react'
 import { ProjectLayoutWithAuth } from '../ProjectLayout'
 import { SaveQueueActionBar } from '@/components/grid/components/footer/operations/SaveQueueActionBar'
 import { useIsQueueOperationsEnabled } from '@/components/interfaces/Account/Preferences/useDashboardSettings'
+import { SeedTestRowPanel } from '@/components/interfaces/TableGridEditor/SeedTestRowPanel'
 import { BannerTableEditorQueueOperations } from '@/components/ui/BannerStack/Banners/BannerTableEditorQueueOperations'
 import { useBannerStack } from '@/components/ui/BannerStack/BannerStackProvider'
 import NoPermission from '@/components/ui/NoPermission'
@@ -73,6 +74,7 @@ export const TableEditorLayout = ({ children }: PropsWithChildren<{}>) => {
     <>
       {children}
       <SaveQueueActionBar />
+      <SeedTestRowPanel />
     </>
   )
 }
