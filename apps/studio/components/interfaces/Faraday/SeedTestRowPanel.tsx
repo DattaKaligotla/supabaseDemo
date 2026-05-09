@@ -12,20 +12,32 @@ interface TableSchema {
 
 const TABLE_SCHEMAS: TableSchema = {
   users: {
-    columns: ['name', 'email', 'role'],
-    types: { name: 'text', email: 'text', role: 'text' },
+    columns: ['email', 'name', 'role'],
+    types: { email: 'email', name: 'text', role: 'select' },
   },
   organizations: {
-    columns: ['name', 'description', 'owner_id'],
-    types: { name: 'text', description: 'text', owner_id: 'integer' },
+    columns: ['name', 'slug', 'plan'],
+    types: { name: 'text', slug: 'text', plan: 'select' },
   },
   products: {
-    columns: ['name', 'description', 'price', 'stock'],
-    types: { name: 'text', description: 'text', price: 'numeric', stock: 'integer' },
+    columns: ['name', 'sku', 'price', 'stock'],
+    types: { name: 'text', sku: 'text', price: 'number', stock: 'number' },
   },
   orders: {
-    columns: ['user_id', 'product_id', 'quantity', 'total_amount'],
-    types: { user_id: 'integer', product_id: 'integer', quantity: 'integer', total_amount: 'numeric' },
+    columns: ['user_id', 'product_id', 'quantity', 'total', 'status'],
+    types: { user_id: 'number', product_id: 'number', quantity: 'number', total: 'number', status: 'select' },
+  },
+}
+
+const SELECT_OPTIONS: Record<string, Record<string, string[]>> = {
+  users: {
+    role: ['user', 'admin', 'manager'],
+  },
+  organizations: {
+    plan: ['free', 'pro', 'enterprise'],
+  },
+  orders: {
+    status: ['pending', 'processing', 'shipped', 'delivered', 'cancelled'],
   },
 }
 
@@ -163,37 +175,68 @@ export function SeedTestRowPanel() {
             display: 'block',
           }}
         >
-          {TABLE_SCHEMAS[selectedTable].columns.map((column) => (
-            <div key={column} style={{ marginBottom: '10px' }}>
-              <label
-                style={{
-                  display: 'block',
-                  fontSize: '12px',
-                  fontWeight: 500,
-                  marginBottom: '4px',
-                  color: 'inherit',
-                }}
-              >
-                {column}
-              </label>
-              <input
-                type="text"
-                value={formData[column] || ''}
-                onChange={(e) => handleInputChange(column, e.target.value)}
-                placeholder={`Enter ${column}`}
-                style={{
-                  width: '100%',
-                  padding: '6px 10px',
-                  border: '1px solid #d4d4d8',
-                  borderRadius: '4px',
-                  background: '#fff',
-                  font: 'inherit',
-                  fontSize: '12px',
-                  color: 'inherit',
-                }}
-              />
-            </div>
-          ))}
+          {TABLE_SCHEMAS[selectedTable].columns.map((column) => {
+            const fieldType = TABLE_SCHEMAS[selectedTable].types[column]
+            const isSelect = fieldType === 'select'
+            const options = isSelect ? SELECT_OPTIONS[selectedTable]?.[column] || [] : []
+
+            return (
+              <div key={column} style={{ marginBottom: '10px' }}>
+                <label
+                  style={{
+                    display: 'block',
+                    fontSize: '12px',
+                    fontWeight: 500,
+                    marginBottom: '4px',
+                    color: 'inherit',
+                  }}
+                >
+                  {column.replace(/_/g, ' ')}
+                </label>
+                {isSelect ? (
+                  <select
+                    value={formData[column] || ''}
+                    onChange={(e) => handleInputChange(column, e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '6px 10px',
+                      border: '1px solid #d4d4d8',
+                      borderRadius: '4px',
+                      background: '#fff',
+                      font: 'inherit',
+                      fontSize: '12px',
+                      color: 'inherit',
+                    }}
+                  >
+                    <option value="">Select {column.replace(/_/g, ' ')}</option>
+                    {options.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    type={fieldType === 'number' ? 'number' : fieldType === 'email' ? 'email' : 'text'}
+                    value={formData[column] || ''}
+                    onChange={(e) => handleInputChange(column, e.target.value)}
+                    placeholder={`Enter ${column.replace(/_/g, ' ')}`}
+                    step={fieldType === 'number' && (column === 'price' || column === 'total') ? '0.01' : undefined}
+                    style={{
+                      width: '100%',
+                      padding: '6px 10px',
+                      border: '1px solid #d4d4d8',
+                      borderRadius: '4px',
+                      background: '#fff',
+                      font: 'inherit',
+                      fontSize: '12px',
+                      color: 'inherit',
+                    }}
+                  />
+                )}
+              </div>
+            )
+          })}
         </div>
       )}
 
