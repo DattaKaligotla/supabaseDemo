@@ -8,6 +8,7 @@ import { cn } from 'ui'
 import { AdvisorSection } from './AdvisorSection'
 import { ConnectSection } from './ConnectSection'
 import { CustomReportSection } from './CustomReportSection'
+import { SettingsPanelSection } from './SettingsPanelSection'
 import { DEFAULT_SECTION_ORDER, mergeSectionOrder } from './Home.utils'
 import { ProjectUsageSection as ProjectUsageSectionV2 } from './ProjectUsageSection'
 import { ProjectUsageSection as ProjectUsageSectionV1 } from '@/components/interfaces/Home/ProjectUsageSection'
@@ -138,6 +139,13 @@ export const ProjectHome = () => {
                             <CustomReportSection />
                           </SortableSection>
                         </div>
+                      )
+                    }
+                    if (id === 'settings-panel') {
+                      return (
+                        <SortableSection key={id} id={id}>
+                          <SettingsPanelSection />
+                        </SortableSection>
                       )
                     }
                   })}
