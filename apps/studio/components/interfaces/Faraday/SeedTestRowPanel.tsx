@@ -74,16 +74,16 @@ export function SeedTestRowPanel() {
       const result = await response.json()
 
       if (response.ok) {
-        setStatusMessage('✓ Row added successfully!')
+        setStatusMessage('Row added successfully!')
         setShowStatus(true)
         setFormData({})
         setTimeout(() => setShowStatus(false), 3000)
       } else {
-        setStatusMessage(`✗ Error: ${result.error || 'Failed to add row'}`)
+        setStatusMessage(`Error: ${result.error || 'Failed to add row'}`)
         setShowStatus(true)
       }
     } catch (error) {
-      setStatusMessage(`✗ Error: ${error instanceof Error ? error.message : 'Unknown error'}`)
+      setStatusMessage(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`)
       setShowStatus(true)
     } finally {
       setIsLoading(false)
@@ -224,7 +224,7 @@ export function SeedTestRowPanel() {
           style={{
             marginTop: '10px',
             fontSize: '12px',
-            color: statusMessage.startsWith('✓') ? '#22c55e' : '#ef4444',
+            color: statusMessage.startsWith('Row added') ? '#22c55e' : '#ef4444',
             display: 'block',
           }}
         >
