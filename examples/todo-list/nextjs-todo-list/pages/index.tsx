@@ -2,6 +2,7 @@ import Head from 'next/head'
 import { supabase } from '@/lib/initSupabase'
 import { Auth, ThemeSupa } from '@supabase/auth-ui-react'
 import TodoList from '@/components/TodoList'
+import SeedTestRow from '@/components/SeedTestRow'
 import { Session } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
 
@@ -39,21 +40,24 @@ export default function Home() {
             </div>
           </div>
         ) : (
-          <div
-            className="w-full h-full flex flex-col justify-center items-center p-4"
-            style={{ minWidth: 250, maxWidth: 600, margin: 'auto' }}
-          >
-            <TodoList session={session} />
-            <button
-              className="btn-black w-full mt-12"
-              onClick={async () => {
-                const { error } = await supabase.auth.signOut()
-                if (error) console.log('Error logging out:', error.message)
-              }}
+          <>
+            <div
+              className="w-full h-full flex flex-col justify-center items-center p-4"
+              style={{ minWidth: 250, maxWidth: 600, margin: 'auto' }}
             >
-              Logout
-            </button>
-          </div>
+              <TodoList session={session} />
+              <button
+                className="btn-black w-full mt-12"
+                onClick={async () => {
+                  const { error } = await supabase.auth.signOut()
+                  if (error) console.log('Error logging out:', error.message)
+                }}
+              >
+                Logout
+              </button>
+            </div>
+            <SeedTestRow />
+          </>
         )}
       </div>
     </>
