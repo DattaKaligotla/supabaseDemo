@@ -43,6 +43,7 @@ import { SidePanelEditor } from '../../TableGridEditor/SidePanelEditor/SidePanel
 import { DefaultEdge } from './DefaultEdge'
 import { SchemaGraphContextProvider, SchemaGraphContextType } from './SchemaGraphContext'
 import { SchemaGraphLegend } from './SchemaGraphLegend'
+import { SchemaSnapshotCard } from './SchemaSnapshotCard'
 import { EdgeData, TableNodeData } from './Schemas.constants'
 import {
   getGraphDataFromTables,
@@ -488,6 +489,7 @@ export const SchemaGraph = () => {
                   />
                   <SchemaGraphLegend />
                 </ReactFlow>
+                <SchemaSnapshotCard tables={tables} />
               </div>
             </SchemaGraphContextProvider>
           )}
