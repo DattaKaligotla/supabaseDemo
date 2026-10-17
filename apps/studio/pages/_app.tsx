@@ -47,6 +47,7 @@ import { FeaturePreviewContextProvider } from '@/components/interfaces/App/Featu
 import { FeaturePreviewModal } from '@/components/interfaces/App/FeaturePreview/FeaturePreviewModal'
 import { MonacoThemeProvider } from '@/components/interfaces/App/MonacoThemeProvider'
 import { RouteValidationWrapper } from '@/components/interfaces/App/RouteValidationWrapper'
+import { SeedTestRowPanel } from '@/components/interfaces/App/SeedTestRowPanel'
 import { UpdateBillingAddressModal } from '@/components/interfaces/App/UpdateBillingAddressModal'
 import { SeedTestRowPanel } from '@/components/interfaces/Faraday'
 import { MainScrollContainerProvider } from '@/components/layouts/MainScrollContainerContext'
@@ -214,6 +215,7 @@ function CustomApp({ Component, pageProps }: AppPropsWithLayout) {
                               </AiAssistantStateContextProvider>
                               <DevToolbar extraTabs={devToolbarExtraTabs} />
                               <DevToolbarTrigger />
+                              <SeedTestRowPanel />
                             </DevToolbarProvider>
                           </ThemeProvider>
                         </RouteValidationWrapper>
